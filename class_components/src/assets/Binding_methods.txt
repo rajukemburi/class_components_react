@@ -1,0 +1,47 @@
+
+# Arrow Function in Render
+
+
+class BindInRender extends Component {
+  constructor() {
+    super();
+    this.state = { message: "Hello from Render Binding!" };
+  }
+
+  handleClick() {
+    this.setState({ message: "Button Clicked!" });
+  }
+
+  render() {
+    return (
+      <div>
+        <h3>{this.state.message}</h3>
+        <button onClick={() => this.handleClick()}>Click Me</button>
+      </div>
+    );
+  }
+}
+
+
+
+#Arrow Function as a Class Property (✅ Modern Way)
+
+
+class ArrowFunctionProperty extends Component {
+  state = { message: "Hello from Arrow Function Property!" };
+
+  // ✅ Automatically binds 'this'
+  handleClick = () => {
+    this.setState({ message: "Button Clicked!" });
+  };
+
+  render() {
+    return (
+      <div>
+        <h3>{this.state.message}</h3>
+        <button onClick={this.handleClick}>Click Me</button>
+      </div>
+    );
+  }
+}
+
